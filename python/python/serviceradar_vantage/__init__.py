@@ -6,6 +6,7 @@ from __future__ import annotations
 from serviceradar_vantage._serviceradar_vantage import (
     FrameContext,
     Observation,
+    PosEvent,
     VantageWorker,
     WorkerCapabilities,
     run_local_harness,
@@ -14,6 +15,7 @@ from serviceradar_vantage._serviceradar_vantage import (
 __all__ = [
     "FrameContext",
     "Observation",
+    "PosEvent",
     "VantageWorker",
     "WorkerCapabilities",
     "run_local_harness",

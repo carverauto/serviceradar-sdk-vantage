@@ -949,3 +949,19 @@ async fn live_keyframe_tap_custom_result_subject_run_until_one() {
     assert_eq!(result_env.observations.len(), 1);
     assert_eq!(result_env.observations[0].label, "SR-0100");
 }
+
+#[test]
+fn pos_wire_contract() {
+    use serviceradar_vantage_sdk::pos::PosEvent;
+    let cases = load_vector("vantage_pos_event_v1.json");
+    for input in cases["positive"].as_array().unwrap() {
+        let event: PosEvent = serde_json::from_value(input.clone()).unwrap();
+        assert_eq!(serde_json::to_value(event).unwrap(), *input);
+    }
+    for input in cases["negative"].as_array().unwrap() {
+        assert!(
+            serde_json::from_value::<PosEvent>(input.clone()).is_err(),
+            "{input}"
+        );
+    }
+}

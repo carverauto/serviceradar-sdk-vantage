@@ -1,0 +1,169 @@
+{
+  "positive": [
+    {
+      "schema": "vantage.pos.event.v1",
+      "event_id": "event-1",
+      "terminal_ref": "lane_2",
+      "event_type": "sale",
+      "occurred_at": "2024-02-29T12:30:45.123456Z",
+      "time_uncertainty_us": 0,
+      "transaction_ref": "txn-1"
+    },
+    {
+      "schema": "vantage.pos.event.v1",
+      "event_id": "event-2",
+      "terminal_ref": "lane_2",
+      "event_type": "refund",
+      "occurred_at": "2024-02-29T12:30:45.123456Z",
+      "time_uncertainty_us": 4500,
+      "transaction_ref": "txn-1"
+    },
+    {
+      "schema": "vantage.pos.event.v1",
+      "event_id": "event-3",
+      "terminal_ref": "lane_2",
+      "event_type": "void",
+      "occurred_at": "2024-02-29T12:30:45.123456Z",
+      "time_uncertainty_us": 9007199254740991,
+      "transaction_ref": "txn-1"
+    },
+    {
+      "schema": "vantage.pos.event.v1",
+      "event_id": "event-4",
+      "terminal_ref": "lane_2",
+      "event_type": "no_sale",
+      "occurred_at": "2024-02-29T12:30:45.123456Z",
+      "time_uncertainty_us": null
+    }
+  ],
+  "negative": [
+    {
+      "schema": "vantage.pos.event.v2",
+      "event_id": "event-1",
+      "terminal_ref": "lane_2",
+      "event_type": "sale",
+      "occurred_at": "2024-02-29T12:30:45.123456Z",
+      "time_uncertainty_us": 0,
+      "transaction_ref": "txn-1"
+    },
+    {
+      "schema": "vantage.pos.event.v1",
+      "event_id": "event-1",
+      "terminal_ref": "lane_2",
+      "event_type": "unknown",
+      "occurred_at": "2024-02-29T12:30:45.123456Z",
+      "time_uncertainty_us": 0,
+      "transaction_ref": "txn-1"
+    },
+    {
+      "schema": "vantage.pos.event.v1",
+      "event_id": "",
+      "terminal_ref": "lane_2",
+      "event_type": "sale",
+      "occurred_at": "2024-02-29T12:30:45.123456Z",
+      "time_uncertainty_us": 0,
+      "transaction_ref": "txn-1"
+    },
+    {
+      "schema": "vantage.pos.event.v1",
+      "event_id": "event-1",
+      "terminal_ref": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "event_type": "sale",
+      "occurred_at": "2024-02-29T12:30:45.123456Z",
+      "time_uncertainty_us": 0,
+      "transaction_ref": "txn-1"
+    },
+    {
+      "schema": "vantage.pos.event.v1",
+      "event_id": "event-1",
+      "terminal_ref": "lane_2",
+      "event_type": "sale",
+      "occurred_at": "2024-02-29T12:30:45.123456Z",
+      "time_uncertainty_us": 0,
+      "transaction_ref": null
+    },
+    {
+      "schema": "vantage.pos.event.v1",
+      "event_id": "event-1",
+      "terminal_ref": "lane_2",
+      "event_type": "sale",
+      "occurred_at": "2024-02-29T12:30:45.123456Z",
+      "time_uncertainty_us": 0,
+      "transaction_ref": "bad ref"
+    },
+    {
+      "schema": "vantage.pos.event.v1",
+      "event_id": "event-1",
+      "terminal_ref": "lane_2",
+      "event_type": "sale",
+      "occurred_at": "2024-02-29T12:30:45.123456Z",
+      "time_uncertainty_us": 0,
+      "transaction_ref": "txn-1",
+      "receipt": "synthetic"
+    },
+    {
+      "schema": "vantage.pos.event.v1",
+      "event_id": "event-1",
+      "terminal_ref": "lane_2",
+      "event_type": "sale",
+      "occurred_at": "2025-02-29T12:30:45.123456Z",
+      "time_uncertainty_us": 0,
+      "transaction_ref": "txn-1"
+    },
+    {
+      "schema": "vantage.pos.event.v1",
+      "event_id": "event-1",
+      "terminal_ref": "lane_2",
+      "event_type": "sale",
+      "occurred_at": "2024-02-29T12:30:45Z",
+      "time_uncertainty_us": 0,
+      "transaction_ref": "txn-1"
+    },
+    {
+      "schema": "vantage.pos.event.v1",
+      "event_id": "event-1",
+      "terminal_ref": "lane_2",
+      "event_type": "sale",
+      "occurred_at": "2024-02-29T12:30:45.123456Z",
+      "time_uncertainty_us": -1,
+      "transaction_ref": "txn-1"
+    },
+    {
+      "schema": "vantage.pos.event.v1",
+      "event_id": "event-1",
+      "terminal_ref": "lane_2",
+      "event_type": "sale",
+      "occurred_at": "2024-02-29T12:30:45.123456Z",
+      "time_uncertainty_us": 9007199254740992,
+      "transaction_ref": "txn-1"
+    },
+    {
+      "schema": "vantage.pos.event.v1",
+      "event_id": "event-1",
+      "terminal_ref": "lane_2",
+      "event_type": "sale",
+      "occurred_at": "2024-02-29T12:30:45.123456Z",
+      "time_uncertainty_us": true,
+      "transaction_ref": "txn-1"
+    },
+    {
+      "schema": "vantage.pos.event.v1",
+      "event_id": "event-1",
+      "terminal_ref": "lane_2",
+      "event_type": "sale",
+      "occurred_at": "2024-02-29T12:30:45.123456Z",
+      "transaction_ref": "txn-1"
+    },
+    {
+      "schema": "vantage.pos.event.v1",
+      "event_id": "event-1",
+      "terminal_ref": "lane_2",
+      "event_type": {
+        "sale": null
+      },
+      "occurred_at": "2024-02-29T12:30:45.123456Z",
+      "time_uncertainty_us": 0,
+      "transaction_ref": "txn-1"
+    }
+  ]
+}
