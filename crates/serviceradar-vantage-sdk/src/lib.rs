@@ -15,6 +15,7 @@ pub mod harness;
 pub mod http_server;
 pub mod jpeg;
 pub mod metrics;
+pub mod pos;
 pub mod protocol;
 pub mod worker;
 

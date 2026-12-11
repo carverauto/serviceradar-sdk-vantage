@@ -865,8 +865,33 @@ fn vantage_err_to_py(err: VantageError) -> PyErr {
     PyRuntimeError::new_err(err.to_string())
 }
 
+/// A validated, immutable POS event. Parse once and reuse its JSON on retries.
+#[pyclass(frozen, module = "serviceradar_vantage._serviceradar_vantage")]
+struct PosEvent(serviceradar_vantage_sdk::pos::PosEvent);
+
+#[pymethods]
+impl PosEvent {
+    #[new]
+    fn new(payload: &str) -> PyResult<Self> {
+        serde_json::from_str(payload)
+            .map(Self)
+            .map_err(|_| PyValueError::new_err("invalid vantage.pos.event.v1"))
+    }
+
+    fn to_json(&self) -> PyResult<String> {
+        serde_json::to_string(&self.0).map_err(|e| PyValueError::new_err(e.to_string()))
+    }
+
+    fn to_dict(&self, py: Python<'_>) -> PyResult<Py<PyAny>> {
+        let value =
+            serde_json::to_value(&self.0).map_err(|e| PyValueError::new_err(e.to_string()))?;
+        json_to_py(py, &value)
+    }
+}
+
 #[pymodule]
 fn _serviceradar_vantage(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    m.add_class::<PosEvent>()?;
     m.add_class::<FrameContext>()?;
     m.add_class::<Observation>()?;
     m.add_class::<WorkerCapabilities>()?;
