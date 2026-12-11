@@ -67,9 +67,9 @@ jobs:
           python-version: "3.12"
       - name: Install maturin, pytest, numpy
         run: python -m pip install --upgrade pip maturin pytest numpy
-      - name: Build wheel and develop install
+      - name: Build and install wheel
         run: |
-          maturin build --manifest-path python/Cargo.toml --out dist
-          maturin develop --manifest-path python/Cargo.toml
+          maturin build --locked --manifest-path python/Cargo.toml --out dist
+          python -m pip install dist/*.whl
       - name: Run Python SDK tests
         run: python -m pytest python/tests -v
